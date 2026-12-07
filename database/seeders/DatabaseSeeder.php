@@ -13,14 +13,12 @@ class DatabaseSeeder extends Seeder
     {
         $now = Carbon::now();
 
-        // 1. Seed Peran Pengguna
         DB::table('peran_penggunas')->insert([
             ['peran' => 'admin', 'created_at' => $now, 'updated_at' => $now],
             ['peran' => 'supervisor', 'created_at' => $now, 'updated_at' => $now],
             ['peran' => 'staf_lapangan', 'created_at' => $now, 'updated_at' => $now],
         ]);
 
-        // 2. Seed Status Presensi
         DB::table('status_presensis')->insert([
             ['status' => 'hadir', 'created_at' => $now, 'updated_at' => $now],
             ['status' => 'terlambat', 'created_at' => $now, 'updated_at' => $now],
@@ -29,7 +27,6 @@ class DatabaseSeeder extends Seeder
             ['status' => 'cuti', 'created_at' => $now, 'updated_at' => $now],
         ]);
 
-        // 3. Seed Proyek Dummy Pertama
         $proyekId = DB::table('proyeks')->insertGetId([
             'nama' => 'Proyek RSUD Surabaya',
             'latitude' => -7.250445,
@@ -41,23 +38,13 @@ class DatabaseSeeder extends Seeder
             'updated_at' => $now,
         ]);
 
-        // 4. Seed Pengguna Dummy (1 Admin, 1 Supervisor, 1 Staf)
         DB::table('penggunas')->insert([
             [
                 'nama' => 'Super Admin KGP',
                 'email' => 'admin@kgp.com',
                 'sandi' => Hash::make('admin123'),
-                'peran_pengguna_id' => 1, // 1 = Admin
-                'proyek_id' => null,      // Admin tidak terikat proyek
-                'created_at' => $now,
-                'updated_at' => $now,
-            ],
-            [
-                'nama' => 'Budi Supervisor',
-                'email' => 'spv@kgp.com',
-                'sandi' => Hash::make('spv123'),
-                'peran_pengguna_id' => 2, // 2 = Supervisor
-                'proyek_id' => $proyekId,
+                'peran_pengguna_id' => 1,
+                'proyek_id' => null,
                 'created_at' => $now,
                 'updated_at' => $now,
             ],
@@ -65,7 +52,7 @@ class DatabaseSeeder extends Seeder
                 'nama' => 'Zata Staf',
                 'email' => 'staf@kgp.com',
                 'sandi' => Hash::make('staf123'),
-                'peran_pengguna_id' => 3, // 3 = Staf Lapangan
+                'peran_pengguna_id' => 3,
                 'proyek_id' => $proyekId,
                 'created_at' => $now,
                 'updated_at' => $now,
